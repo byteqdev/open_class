@@ -1,0 +1,175 @@
+/* Import Poppins directly from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@plugin "tailwindcss-animate";
+
+/* ==========================================================================
+   THEME CUSTOMIZATION (Tailwind v4 Configuration Tokens)
+   ========================================================================== */
+@theme {
+  --color-background: #04130a;
+  --color-foreground: #ffffff;
+  --color-primary: #22c55e;
+  --color-card: #0b1f13;
+  
+  --font-poppins: "Poppins", sans-serif;
+}
+
+/* ==========================================================================
+   ROOT VARIABLES & BASICS
+   ========================================================================== */
+:root {
+  --background: #04130a;
+  --foreground: #ffffff;
+  --primary: #22c55e;
+  --card: #0b1f13;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+  font-family: var(--font-poppins), sans-serif;
+}
+
+* {
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+/* ==========================================================================
+   CUSTOM COMPONENT UTILITIES (Glassmorphism & Gradients)
+   ========================================================================== */
+.gradient-text {
+  background: linear-gradient(
+    to right,
+    #e6eede,
+    #82bd8f
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ==========================================================================
+   ANIMATIONS & EFFECTS
+   ========================================================================== */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-30px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes pulseGlow {
+  0% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+  100% { opacity: 0.4; }
+}
+
+@keyframes floatSlow {
+  0% { transform: translateY(0px) translateX(0px); }
+  50% { transform: translateY(-40px) translateX(20px); }
+  100% { transform: translateY(0px) translateX(0px); }
+}
+
+@keyframes floatReverse {
+  0% { transform: translateY(0px) translateX(0px); }
+  50% { transform: translateY(30px) translateX(-30px); }
+  100% { transform: translateY(0px) translateX(0px); }
+}
+
+@keyframes pulseOpacity {
+  0% { opacity: 0.3; }
+  50% { opacity: 0.7; }
+  100% { opacity: 0.3; }
+}
+
+.animate-float {
+  animation: float 8s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: pulseGlow 6s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 14s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 18s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulseOpacity 8s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   DEVELOPMENT ENVIRONMENT OVERRIDES
+   ========================================================================== */
+[data-nextjs-toast],
+[data-nextjs-dialog],
+nextjs-portal,
+#nextjs-dev-indicator,
+.__next-toast-container {
+  display: none !important;
+}
+
+@import "tailwindcss";
+
+@theme {
+  /* Hapa tunatengeneza keyframes kwa mtindo wa kisasa wa v4 */
+  --animate-kenburns: kenburns 25s ease infinite;
+
+  @keyframes kenburns {
+    0%, 100% { 
+      transform: scale(1.05) translate(0, 0); 
+    }
+    50% { 
+      transform: scale(1.15) translate(-1%, -0.5%); 
+    }
+  }
+}
+
+
+
+/* ==========================================================================
+   GOOGLE TRANSLATE OVERRIDES (KUFICHA BANGO KWENYE PAGES ZOTE)
+   ========================================================================== */
+
+/* Ficha lile bango jeupe la juu kabisa linaloharibu muundo */
+.goog-te-banner-frame,
+.goog-te-banner-frame.skiptranslate,
+.goog-te-banner,
+.goog-gt-tt,
+.goog-te-balloon-frame,
+#goog-gt-tt,
+.skiptranslate,
+#\:0\.container {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* Kulazimisha body isishuke chini na ibaki 0px muda wote */
+body {
+  top: 0px !important;
+  position: static !important;
+}
+
+/* Ficha vi-popup vya maneno vikitafasiriwa ukigusa na mouse */
+.goog-text-highlight {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+}
